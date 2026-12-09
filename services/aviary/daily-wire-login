@@ -66,14 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description="Connect Daily Wire to Aviary without storing a password.")
     parser.add_argument("--token-file", type=Path,
                         default=Path.home() / "hdds/.config/aviary/data/daily-wire/tokens.json")
-    audience = parser.add_mutually_exclusive_group()
-    audience.add_argument("--user-id", action="append", help="Jellyfin user ID allowed to use this membership; repeat for multiple users")
-    audience.add_argument("--household", action="store_true", help="Allow every signed-in Aviary user")
     options = parser.parse_args()
-    existing = json.loads(options.token_file.read_text()) if options.token_file.exists() else {}
-    users = ["*"] if options.household else options.user_id or existing.get("allowed_user_ids")
-    if not users:
-        parser.error("Specify --user-id JELLYFIN_USER_ID or --household on the first login.")
     device = post("/oauth/device/code", {
         "client_id": CLIENT_ID,
         "audience": "https://api.dailywire.com/",
@@ -88,7 +81,6 @@ def main():
         raise SystemExit("Daily Wire did not issue a refresh token. Existing credentials were preserved.")
     tokens.pop("id_token", None)
     tokens["expires_at"] = int(time.time()) + tokens["expires_in"]
-    tokens["allowed_user_ids"] = users
     save_tokens(options.token_file, tokens)
     print("Daily Wire connected. Aviary will renew access automatically.")
 

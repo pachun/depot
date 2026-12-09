@@ -146,11 +146,10 @@ Andrew Klavan Show, including member episodes, using a Daily Wire membership con
 The apps use their existing Aviary sign-in; they never need a Daily Wire password
 or access token.
 
-On the NAS, run `python ~/code/depot/services/aviary/daily-wire-login --user-id JELLYFIN_USER_ID`
-and approve the displayed device code on Daily Wire's website. Use `--household`
-instead to grant access to every signed-in Aviary user. User IDs are available
-from Jellyfin's user administration. On later reconnects, omit these options to
-retain the existing access list.
+On the NAS, run `python ~/code/depot/services/aviary/daily-wire-login` and
+approve the displayed device code on Daily Wire's website. Then, in Aviary's
+Settings, edit each account under Household that should have it and turn on
+Daily Wire. New accounts start without it.
 
 The login saves credentials at `~/hdds/.config/aviary/data/daily-wire/tokens.json`
 in a private directory, with permissions `0600`. Aviary's container reads this
